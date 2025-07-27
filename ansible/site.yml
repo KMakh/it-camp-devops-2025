@@ -1,0 +1,6 @@
+- name: Install PIG
+  hosts: it_camp_ansible_server
+  become: true
+
+  roles:
+    - install_pig

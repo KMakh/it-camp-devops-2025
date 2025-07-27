@@ -1,0 +1,4 @@
+---
+pig_app_dir: /opt/pig
+pig_bin_path: /usr/local/bin/pig
+pig_user: pig

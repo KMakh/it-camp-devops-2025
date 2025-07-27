@@ -1,0 +1,50 @@
+- name: Ensure requred packages are installed
+  apt:
+    name: [tar]
+    state: present
+    update_cache: yes
+
+- name: Create app user
+  user:
+    name: "{{ pig_user }}"
+    system: yes
+    create_home: no
+
+- name: Create app dir
+  file:
+    path: "{{ pig_app_dir }}"
+    state: directory
+    owner: "{{ pig_user }}"
+    group: "{{ pig_user }}"
+
+- name: Upload and extract pig archive
+  unarchive:
+    src: pig.tar.gz
+    dest: "{{ pig_app_dir }}"
+    remote_src: no
+    owner: "{{ pig_user }}"
+    group: "{{ pig_user }}"
+
+- name: Move binary to /usr/local/bin
+  copy:
+    src: "{{ pig_app_dir }}/pig"
+    dest: "{{ pig_bin_path }}"
+    mode: "0755"
+    owner: root
+    group: root
+    remote_src: yes
+
+- name: Deploy systemd service
+  template:
+    src: pig.service.j2
+    dest: /etc/systemd/system/pig.service
+
+- name: Reload systemd
+  systemd:
+    daemon_reload: yes
+
+- name: Enable and start pig service
+  systemd:
+    name: pig
+    enabled: yes
+    state: started
