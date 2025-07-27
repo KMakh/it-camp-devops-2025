@@ -48,5 +48,6 @@ deploy:
     - package
   before_script:
     - export ANSIBLE_HOST_KEY_CHECKING=False
+    - apt-get update && apt-get install -y sshpass
   script:
     - ansible-playbook -i ansible/inventory.yml ansible/site.yml -e "ans_password=${ANSIBLE_PASSWORD}"
