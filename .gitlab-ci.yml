@@ -46,5 +46,7 @@ deploy:
   image: geerlingguy/docker-ubuntu2404-ansible:latest
   dependencies:
     - package
+  before_script:
+    - export ANSIBLE_HOST_KEY_CHECKING=False
   script:
-    - ansible-playbook -i ansible/inventory.yml ansible/site.yml
+    - ansible-playbook -i ansible/inventory.yml ansible/site.yml -e "ans_password=${ANSIBLE_PASSWORD}"

@@ -1,4 +1,5 @@
 ---
-pig_app_dir: /opt/pig
-pig_bin_path: /usr/local/bin/pig
-pig_user: pig
+pig_app_dir: /home/student84/pig
+pig_bin_path: /home/student84/pig
+pig_user: student84
+pig_user_dir: /home/student84

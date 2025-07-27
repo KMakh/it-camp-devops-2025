@@ -3,11 +3,10 @@ Description=PIG Go Application
 After=network.target
 
 [Service]
-User={{ pig_user }}
-ExecStart={{ pig_bin_path }}
+ExecStart={{ pig_bin_path }}/pig
 WorkingDirectory={{ pig_app_dir }}
 Restart=always
 Environment=PORT=8084
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=default.target

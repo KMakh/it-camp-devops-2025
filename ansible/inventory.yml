@@ -4,5 +4,5 @@ it_camp_ansible_server:
       ansible_host: 10.10.146.33
       ansible_port: 22
       ansible_user: student84
-      ansible_password: 9LLd1S2bDq
+      ansible_password: "{{ ans_password }}"
       ansible_ssh_common_args: "-o StrictHostKeyChecking=no"
