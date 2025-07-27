@@ -23,6 +23,7 @@ package:
   dependencies:
     - build
   script:
+    - mkdir -p ansible/roles/install_pig/files
     - tar -czf ansible/roles/install_pig/files/pig.tar.gz pig resources
   artifacts:
     paths:
