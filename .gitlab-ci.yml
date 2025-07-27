@@ -1,16 +1,32 @@
 stages:
   - build
   - test
+  - package
+  - deploy
 
 build:
   stage: build
   image: golang:1.23.3
   script: go build
+  artifacts:
+    paths:
+      - pig
 
 test:
   stage: test
   image: golang:1.23.3
   script: go test ./...
+
+package:
+  stage: package
+  image: alpine
+  dependencies:
+    - build
+  script:
+    - tar -czf ansible/roles/install_pig/files/pig.tar.gz pig resources
+  artifacts:
+    paths:
+      - ansible/roles/install_pig/files/pig.tar.gz
 
 build_docker:
   stage: build
@@ -23,3 +39,11 @@ build_docker:
   script:
     - docker build . -t ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHORT_SHA}
     - docker push ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHORT_SHA}
+
+deploy:
+  stage: deploy
+  image: geerlingguy/docker-ubuntu2404-ansible:latest
+  dependencies:
+    - package
+  script:
+    - ansible-playbook -i ansible/inventory.yml ansible/site.yml
